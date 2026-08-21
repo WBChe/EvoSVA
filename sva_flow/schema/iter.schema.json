@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvoSVA Iteration Log",
+  "type": "object",
+  "required": ["design", "base_version", "target_version", "diversity_strategy", "analysis", "generation"],
+  "properties": {
+    "design": {"type": "string"},
+    "base_version": {"type": "string"},
+    "target_version": {"type": "string"},
+    "diversity_strategy": {"type": "object"},
+    "analysis": {"type": "object"},
+    "generation": {
+      "type": "object",
+      "properties": {
+        "metadata_source": {"type": "string"},
+        "metadata_complete": {"type": "boolean"},
+        "pattern_classes": {"type": "array", "items": {"type": "string"}},
+        "cover_pattern_classes": {"type": "array", "items": {"type": "string"}},
+        "assertions": {"type": "array", "items": {"type": "object"}},
+        "covers": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "evaluation": {"type": ["object", "null"]},
+    "scoring": {"type": ["object", "null"]}
+  }
+}

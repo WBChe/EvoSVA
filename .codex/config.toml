@@ -1,0 +1,47 @@
+# EvoSVA Codex agent configuration.
+# Agent files live in .codex/agents and shared generation knowledge lives in .codex/skills/sva-gen.
+
+project = "EvoSVA"
+default_agent = "generator"
+
+[paths]
+agents_dir = ".codex/agents"
+skills_dir = ".codex/skills"
+flow_dir = "sva_flow"
+rtl_dir = "sva_flow/rtl"
+spec_dir = "sva_flow/spec"
+sva_dir = "sva_flow/sva"
+bind_dir = "sva_flow/bind"
+log_dir = "sva_flow/log"
+history_dir = "sva_flow/history"
+output_dir = "sva_flow/output"
+
+[agents.requirements]
+file = ".codex/agents/requirements.md"
+role = "Analyze RTL/spec inputs into atomic SVA obligations."
+description = "Analyze RTL/spec inputs into atomic SVA obligations."
+
+[agents.generator]
+file = ".codex/agents/generator.md"
+role = "Generate SVA and bind wrappers using .codex/skills/sva-gen."
+description = "Generate SVA and bind wrappers using .codex/skills/sva-gen."
+skill = ".codex/skills/sva-gen/SKILL.md"
+
+[agents.evaluator]
+file = ".codex/agents/evaluator.md"
+role = "Run the configured SVA evaluator only."
+description = "Run the configured SVA evaluator only."
+local_command = "cd sva_flow && python3 scripts/evaluate.py <design> <version>"
+nice_command = "cd sva_flow && python3 scripts/run_nice.py <design> <version> --config config/nice.json"
+
+[agents.report_analysis]
+file = ".codex/agents/report_analysis.md"
+role = "Analyze JasperGold FPV/formal/COI/proof reports and write report-gap diagnostics."
+description = "Analyze JasperGold FPV/formal/COI/proof reports and write report-gap diagnostics."
+output = "sva_flow/log/<design>.<version>.report.json"
+
+[agents.skill_extractor]
+file = ".codex/agents/skill_extractor.md"
+role = "Update .codex/skills/sva-gen/SKILL.md with reusable guidance from report_analysis artifacts."
+description = "Update .codex/skills/sva-gen/SKILL.md with reusable guidance from report_analysis artifacts."
+skill = ".codex/skills/sva-gen/SKILL.md"

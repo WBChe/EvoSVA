@@ -1,0 +1,19 @@
+{
+  "host": "nice.example.edu",
+  "port": 22,
+  "user": "YOUR_USER",
+  "password_env": "NICE_PASSWORD",
+  "key_filename": null,
+    "remote_root": "/hpc/home/connect.wche691/fpv",
+    "remote_timeout": 1800,
+    "jasper_cmd": "module load lic jasper && jg -no_gui fpv.tcl",
+  "clean_remote_before_run": true,
+  "coverage_time_limit": 60,
+  "download_patterns": [
+    "reports/*.rpt",
+    "logs/*.log",
+    "fpv.tcl",
+    "filelist/design.f"
+  ],
+  "local_report_root": "../sva_flow_nice"
+}

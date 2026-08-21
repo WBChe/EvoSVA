@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvoSVA Round Skill Update",
+  "type": "object",
+  "required": [
+    "design",
+    "major_version",
+    "status",
+    "skill",
+    "evidence",
+    "required_inputs",
+    "requirements"
+  ],
+  "properties": {
+    "design": {"type": "string"},
+    "major_version": {"type": "string"},
+    "status": {"enum": ["pending", "completed"]},
+    "skill": {"type": "string"},
+    "evidence": {"type": "string"},
+    "required_inputs": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"type": "string"}
+    },
+    "generation_metadata_quality": {"type": "array", "items": {"type": "object"}},
+    "suggested_evidence": {"type": "object"},
+    "summary": {"type": "string"},
+    "positive_pattern": {"type": "string"},
+    "anti_or_neutral_pattern": {"type": "string"},
+    "evidence_references": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"type": "string"}
+    },
+    "intended_metric_impact": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "checker_coi",
+          "checker_proof",
+          "formal_coverage",
+          "non_vacuity",
+          "correctness"
+        ]
+      }
+    }
+  }
+}

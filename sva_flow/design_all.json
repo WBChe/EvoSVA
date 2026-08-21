@@ -1,0 +1,395 @@
+{
+  "sha3": {
+    "top": "keccak",
+    "clock": "clk",
+    "reset": "reset",
+    "reset_active": "high",
+    "rtl": "../benchmarks/CRYPTO_CORE/sha3/keccak.v",
+    "rtl_files": [
+      "../benchmarks/CRYPTO_CORE/sha3/keccak.v",
+      "../benchmarks/CRYPTO_CORE/sha3/padder.v",
+      "../benchmarks/CRYPTO_CORE/sha3/padder1.v",
+      "../benchmarks/CRYPTO_CORE/sha3/f_permutation.v",
+      "../benchmarks/CRYPTO_CORE/sha3/rconst2in1.v",
+      "../benchmarks/CRYPTO_CORE/sha3/round2in1.v"
+    ],
+    "spec": "../benchmarks/CRYPTO_CORE/sha3/spec.md"
+  },
+  "ecg": {
+    "top": "point_scalar_mult",
+    "clock": "clk",
+    "reset": "reset",
+    "reset_active": "high",
+    "rtl": "../benchmarks/ecg/ecg.v",
+    "rtl_files": [
+      "../benchmarks/ecg/inc.v",
+      "../benchmarks/ecg/f3.v",
+      "../benchmarks/ecg/fun.v",
+      "../benchmarks/ecg/f3m.v",
+      "../benchmarks/ecg/ecg.v"
+    ],
+    "spec": "../benchmarks/ecg/spec.md"
+  },
+  "i2c": {
+    "top": "i2c_master_top",
+    "clock": "wb_clk_i",
+    "reset": "wb_rst_i",
+    "reset_active": "high",
+    "rtl": "../benchmarks/i2c/i2c_master_top.v",
+    "rtl_files": [
+      "../benchmarks/i2c/timescale.v",
+      "../benchmarks/i2c/i2c_master_defines.v",
+      "../benchmarks/i2c/i2c_master_bit_ctrl.v",
+      "../benchmarks/i2c/i2c_master_byte_ctrl.v",
+      "../benchmarks/i2c/i2c_master_top.v"
+    ],
+    "spec": "../benchmarks/i2c/spec.md"
+  },
+  "pairing": {
+    "top": "tate_pairing",
+    "clock": "clk",
+    "reset": "reset",
+    "reset_active": "high",
+    "rtl": "../benchmarks/pairing/tate_pairing.v",
+    "rtl_files": [
+      "../benchmarks/pairing/inc.v",
+      "../benchmarks/pairing/f3.v",
+      "../benchmarks/pairing/fun.v",
+      "../benchmarks/pairing/f3m.v",
+      "../benchmarks/pairing/f32m.v",
+      "../benchmarks/pairing/f33m.v",
+      "../benchmarks/pairing/f36m.v",
+      "../benchmarks/pairing/tate_pairing.v"
+    ],
+    "spec": "../benchmarks/pairing/spec.md"
+  },
+  "gaussian_noise_generator": {
+    "top": "gng",
+    "clock": "clk",
+    "reset": "rstn",
+    "reset_active": "low",
+    "rtl": "../benchmarks/ARITHMETIC_CORE/gaussian_noise_generator/gng.v",
+    "rtl_files": [
+      "../benchmarks/ARITHMETIC_CORE/gaussian_noise_generator/gng_lzd.v",
+      "../benchmarks/ARITHMETIC_CORE/gaussian_noise_generator/gng_coef.v",
+      "../benchmarks/ARITHMETIC_CORE/gaussian_noise_generator/gng_smul_16_18_sadd_37.v",
+      "../benchmarks/ARITHMETIC_CORE/gaussian_noise_generator/gng_smul_16_18.v",
+      "../benchmarks/ARITHMETIC_CORE/gaussian_noise_generator/gng_ctg.v",
+      "../benchmarks/ARITHMETIC_CORE/gaussian_noise_generator/gng_interp.v",
+      "../benchmarks/ARITHMETIC_CORE/gaussian_noise_generator/gng.v"
+    ],
+    "spec": "../benchmarks/ARITHMETIC_CORE/gaussian_noise_generator/spec.md"
+  },
+  "fpga-based_median_filter": {
+    "top": "median",
+    "clock": "clk",
+    "reset": "rst_n",
+    "reset_active": "low",
+    "rtl": "../benchmarks/ARITHMETIC_CORE/fpga-based_median_filter/median.v",
+    "rtl_files": [
+      "../benchmarks/ARITHMETIC_CORE/fpga-based_median_filter/node.v",
+      "../benchmarks/ARITHMETIC_CORE/fpga-based_median_filter/common_network.v",
+      "../benchmarks/ARITHMETIC_CORE/fpga-based_median_filter/pixel_network.v",
+      "../benchmarks/ARITHMETIC_CORE/fpga-based_median_filter/dff_3_pipe.v",
+      "../benchmarks/ARITHMETIC_CORE/fpga-based_median_filter/dual_port_ram.v",
+      "../benchmarks/ARITHMETIC_CORE/fpga-based_median_filter/state_machine.v",
+      "../benchmarks/ARITHMETIC_CORE/fpga-based_median_filter/median.v"
+    ],
+    "spec": "../benchmarks/ARITHMETIC_CORE/fpga-based_median_filter/spec.md"
+  },
+  "versatile_counter": {
+    "top": "vcnt",
+    "clock": "clk",
+    "reset": "rst",
+    "reset_active": "high",
+    "rtl": "../benchmarks/ARITHMETIC_CORE/versatile_counter/vcnt.v",
+    "rtl_files": [
+      "../benchmarks/ARITHMETIC_CORE/versatile_counter/versatile_counter_defines.v",
+      "../benchmarks/ARITHMETIC_CORE/versatile_counter/vcnt.v",
+      "../benchmarks/ARITHMETIC_CORE/versatile_counter/lfsr_polynom.v"
+    ],
+    "spec": "../benchmarks/ARITHMETIC_CORE/versatile_counter/spec.md"
+  },
+  "viterbi_tx_rx": {
+    "top": "viterbi_tx_rx",
+    "clock": "clk",
+    "reset": "rst_n",
+    "reset_active": "low",
+    "rtl": "../benchmarks/ARITHMETIC_CORE/viterbi_tx_rx/viterbi_tx_rx.v",
+    "rtl_files": [
+      "../benchmarks/ARITHMETIC_CORE/viterbi_tx_rx/ACS.v",
+      "../benchmarks/ARITHMETIC_CORE/viterbi_tx_rx/bmc000.v",
+      "../benchmarks/ARITHMETIC_CORE/viterbi_tx_rx/bmc001.v",
+      "../benchmarks/ARITHMETIC_CORE/viterbi_tx_rx/bmc010.v",
+      "../benchmarks/ARITHMETIC_CORE/viterbi_tx_rx/bmc011.v",
+      "../benchmarks/ARITHMETIC_CORE/viterbi_tx_rx/bmc100.v",
+      "../benchmarks/ARITHMETIC_CORE/viterbi_tx_rx/bmc101.v",
+      "../benchmarks/ARITHMETIC_CORE/viterbi_tx_rx/bmc110.v",
+      "../benchmarks/ARITHMETIC_CORE/viterbi_tx_rx/bmc111.v",
+      "../benchmarks/ARITHMETIC_CORE/viterbi_tx_rx/mem_1x1024.v",
+      "../benchmarks/ARITHMETIC_CORE/viterbi_tx_rx/mem_8x1024.v",
+      "../benchmarks/ARITHMETIC_CORE/viterbi_tx_rx/tbu.v",
+      "../benchmarks/ARITHMETIC_CORE/viterbi_tx_rx/encoder.v",
+      "../benchmarks/ARITHMETIC_CORE/viterbi_tx_rx/decoder.v",
+      "../benchmarks/ARITHMETIC_CORE/viterbi_tx_rx/viterbi_tx_rx.v"
+    ],
+    "spec": "../benchmarks/ARITHMETIC_CORE/viterbi_tx_rx/spec.md"
+  },
+  "apb_to_i2c": {
+    "top": "i2c",
+    "clock": "PCLK",
+    "reset": "PRESETn",
+    "reset_active": "low",
+    "rtl": "../benchmarks/COMMUNICATION_CONTROLLER/apb_to_i2c/i2c.v",
+    "rtl_files": [
+      "../benchmarks/COMMUNICATION_CONTROLLER/apb_to_i2c/fifo.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/apb_to_i2c/apb.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/apb_to_i2c/module_i2c.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/apb_to_i2c/i2c.v"
+    ],
+    "spec": "../benchmarks/COMMUNICATION_CONTROLLER/apb_to_i2c/spec.md"
+  },
+  "quad_spi_flash_controller": {
+    "top": "wbqspiflash",
+    "clock": "i_clk_100mhz",
+    "reset": null,
+    "reset_active": "none",
+    "rtl": "../benchmarks/COMMUNICATION_CONTROLLER/quad_spi_flash_controller/wbqspiflash.v",
+    "rtl_files": [
+      "../benchmarks/COMMUNICATION_CONTROLLER/quad_spi_flash_controller/llqspi.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/quad_spi_flash_controller/wbqspiflash.v"
+    ],
+    "spec": "../benchmarks/COMMUNICATION_CONTROLLER/quad_spi_flash_controller/spec.md"
+  },
+  "vga_lcd_controller": {
+    "top": "vga_enh_top",
+    "clock": "wb_clk_i",
+    "reset": "wb_rst_i",
+    "reset_active": "high",
+    "rtl": "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/vga_enh_top.v",
+    "rtl_files": [
+      "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/timescale.v",
+      "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/vga_defines.v",
+      "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/generic_spram.v",
+      "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/generic_dpram.v",
+      "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/vga_fifo.v",
+      "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/vga_fifo_dc.v",
+      "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/vga_clkgen.v",
+      "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/vga_vtim.v",
+      "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/vga_tgen.v",
+      "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/vga_colproc.v",
+      "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/vga_cur_cregs.v",
+      "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/vga_curproc.v",
+      "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/vga_csm_pb.v",
+      "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/vga_wb_slave.v",
+      "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/vga_wb_master.v",
+      "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/vga_pgen.v",
+      "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/vga_enh_top.v"
+    ],
+    "spec": "../benchmarks/VIDEO_CONTROLLER/vga_lcd_controller/spec.md"
+  },
+  "aes_cipher": {
+    "top": "aes_cipher_top",
+    "clock": "clk",
+    "reset": "rst_n",
+    "reset_active": "low",
+    "rtl": "../benchmarks/CRYPTO_CORE/aes_cipher/aes_cipher_top.v",
+    "rtl_files": [
+      "../benchmarks/CRYPTO_CORE/aes_cipher/aes_sbox.v",
+      "../benchmarks/CRYPTO_CORE/aes_cipher/aes_rcon.v",
+      "../benchmarks/CRYPTO_CORE/aes_cipher/aes_key_expand_128.v",
+      "../benchmarks/CRYPTO_CORE/aes_cipher/aes_cipher_top.v"
+    ],
+    "spec": "../benchmarks/CRYPTO_CORE/aes_cipher/spec.md"
+  },
+  "pid_controller": {
+    "top": "PID",
+    "clock": "i_clk",
+    "reset": "i_rst",
+    "reset_active": "high",
+    "rtl": "../benchmarks/DSP_CORE/pid_controller/PID.v",
+    "rtl_files": [
+      "../benchmarks/DSP_CORE/pid_controller/PID_defines.v",
+      "../benchmarks/DSP_CORE/pid_controller/CLA_fixed.v",
+      "../benchmarks/DSP_CORE/pid_controller/booth.v",
+      "../benchmarks/DSP_CORE/pid_controller/16x16bit_multiplier_pipelined.v",
+      "../benchmarks/DSP_CORE/pid_controller/PID.v"
+    ],
+    "spec": "../benchmarks/DSP_CORE/pid_controller/spec.md"
+  },
+  "pipelined_fft_ifft_64_points_processor": {
+    "top": "USFFT64_2B",
+    "clock": "CLK",
+    "reset": "RST",
+    "reset_active": "high",
+    "rtl": "../benchmarks/DSP_CORE/pipelined_fft_ifft_64_points_processor/USFFT64_2B.v",
+    "rtl_files": [
+      "../benchmarks/DSP_CORE/pipelined_fft_ifft_64_points_processor/FFT64_CONFIG.inc",
+      "../benchmarks/DSP_CORE/pipelined_fft_ifft_64_points_processor/ram64.v",
+      "../benchmarks/DSP_CORE/pipelined_fft_ifft_64_points_processor/ram2x64c_1.v",
+      "../benchmarks/DSP_CORE/pipelined_fft_ifft_64_points_processor/bufram64c1.v",
+      "../benchmarks/DSP_CORE/pipelined_fft_ifft_64_points_processor/mpu707.v",
+      "../benchmarks/DSP_CORE/pipelined_fft_ifft_64_points_processor/WROM64.v",
+      "../benchmarks/DSP_CORE/pipelined_fft_ifft_64_points_processor/rotator64_v.v",
+      "../benchmarks/DSP_CORE/pipelined_fft_ifft_64_points_processor/cnorm.v",
+      "../benchmarks/DSP_CORE/pipelined_fft_ifft_64_points_processor/fft8.v",
+      "../benchmarks/DSP_CORE/pipelined_fft_ifft_64_points_processor/USFFT64_2B.v"
+    ],
+    "spec": "../benchmarks/DSP_CORE/pipelined_fft_ifft_64_points_processor/spec.md"
+  },
+  "video_stream_scaler": {
+    "top": "streamScaler",
+    "clock": "clk",
+    "reset": "rst",
+    "reset_active": "high",
+    "rtl": "../benchmarks/VIDEO_CONTROLLER/video_stream_scaler/streamScaler.v",
+    "rtl_files": [
+      "../benchmarks/VIDEO_CONTROLLER/video_stream_scaler/streamScaler.v"
+    ],
+    "spec": "../benchmarks/VIDEO_CONTROLLER/video_stream_scaler/spec.md"
+  },
+  "rtfsimpleuart": {
+    "top": "rtfSimpleUart",
+    "clock": "clk_i",
+    "reset": "rst_i",
+    "reset_active": "high",
+    "rtl": "../benchmarks/COMMUNICATION_CONTROLLER/rtfsimpleuart/rtfSimpleUart.v",
+    "rtl_files": [
+      "../benchmarks/COMMUNICATION_CONTROLLER/rtfsimpleuart/edge_det.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/rtfsimpleuart/rtfSimpleUartRx.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/rtfsimpleuart/rtfSimpleUartTx.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/rtfsimpleuart/rtfSimpleUart.v"
+    ],
+    "spec": "../benchmarks/COMMUNICATION_CONTROLLER/rtfsimpleuart/spec.md"
+  },
+  "i2c_slave": {
+    "top": "i2cSlaveTop",
+    "clock": "clk",
+    "reset": "rst",
+    "reset_active": "high",
+    "rtl": "../../codex-sva/benchmarks/COMMUNICATION_CONTROLLER/i2c_slave/i2cSlaveTop.v",
+    "rtl_files": [
+      "../../codex-sva/benchmarks/COMMUNICATION_CONTROLLER/i2c_slave/timescale.v",
+      "../../codex-sva/benchmarks/COMMUNICATION_CONTROLLER/i2c_slave/i2cSlave_define.v",
+      "../../codex-sva/benchmarks/COMMUNICATION_CONTROLLER/i2c_slave/registerInterface.v",
+      "../../codex-sva/benchmarks/COMMUNICATION_CONTROLLER/i2c_slave/serialInterface.v",
+      "../../codex-sva/benchmarks/COMMUNICATION_CONTROLLER/i2c_slave/i2cSlave.v",
+      "../../codex-sva/benchmarks/COMMUNICATION_CONTROLLER/i2c_slave/i2cSlaveTop.v"
+    ],
+    "spec": "../../codex-sva/benchmarks/COMMUNICATION_CONTROLLER/i2c_slave/spec.md"
+  },
+  "uart_to_spi": {
+    "top": "top",
+    "clock": "line_clk",
+    "reset": "line_reset_n",
+    "reset_active": "low",
+    "rtl": "../benchmarks/COMMUNICATION_CONTROLLER/uart_to_spi/top.v",
+    "rtl_files": [
+      "../benchmarks/COMMUNICATION_CONTROLLER/uart_to_spi/registers.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/uart_to_spi/clk_ctl.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/uart_to_spi/spi_if.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/uart_to_spi/spi_ctl.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/uart_to_spi/spi_cfg.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/uart_to_spi/spi_core.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/uart_to_spi/uart_txfsm.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/uart_to_spi/uart_rxfsm.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/uart_to_spi/uart_core.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/uart_to_spi/uart_msg_handler.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/uart_to_spi/top.v"
+    ],
+    "spec": "../benchmarks/COMMUNICATION_CONTROLLER/uart_to_spi/spec.md"
+  },
+  "wishbone_sd_card_controller": {
+    "top": "sdc_controller",
+    "clock": "wb_clk_i",
+    "reset": "wb_rst",
+    "reset_active": "high",
+    "rtl": "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/sdc_controller.v",
+    "rtl_files": [
+      "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/sd_defines.h",
+      "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/edge_detect.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/bistable_domain_cross.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/monostable_domain_cross.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/generic_dpram.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/generic_fifo_dc_gray.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/sd_crc_7.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/sd_crc_16.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/sd_clock_divider.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/sd_cmd_serial_host.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/sd_cmd_master.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/sd_data_xfer_trig.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/sd_data_serial_host.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/sd_data_master.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/sd_fifo_filler.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/sd_controller_wb.v",
+      "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/sdc_controller.v"
+    ],
+    "spec": "../benchmarks/COMMUNICATION_CONTROLLER/wishbone_sd_card_controller/spec.md"
+  },
+  "galois_counter_mode_advanced_encryption_standard_g": {
+    "top": "gcm_aes_v0",
+    "clock": "clk",
+    "reset": "rst",
+    "reset_active": "high",
+    "rtl": "../benchmarks/CRYPTO_CORE/galois_counter_mode_advanced_encryption_standard_g/gcm_aes_v0.v",
+    "rtl_files": [
+      "../benchmarks/CRYPTO_CORE/galois_counter_mode_advanced_encryption_standard_g/aes_sbox.v",
+      "../benchmarks/CRYPTO_CORE/galois_counter_mode_advanced_encryption_standard_g/aes_rcon.v",
+      "../benchmarks/CRYPTO_CORE/galois_counter_mode_advanced_encryption_standard_g/aes_key_expand_128.v",
+      "../benchmarks/CRYPTO_CORE/galois_counter_mode_advanced_encryption_standard_g/aes_cipher_top.v",
+      "../benchmarks/CRYPTO_CORE/galois_counter_mode_advanced_encryption_standard_g/gfm128_16.v",
+      "../benchmarks/CRYPTO_CORE/galois_counter_mode_advanced_encryption_standard_g/gcm_aes_v0.v"
+    ],
+    "spec": "../benchmarks/CRYPTO_CORE/galois_counter_mode_advanced_encryption_standard_g/spec.md"
+  },
+  "sdr_ctrl": {
+    "top": "sdrc_top",
+    "clock": "wb_clk_i",
+    "reset": "wb_rst_i",
+    "reset_active": "high",
+    "rtl": "../benchmarks/MEMORY_CORE/sdr_ctrl/sdrc_top.v",
+    "rtl_files": [
+      "../benchmarks/MEMORY_CORE/sdr_ctrl/sdrc_define.v",
+      "../benchmarks/MEMORY_CORE/sdr_ctrl/async_fifo.v",
+      "../benchmarks/MEMORY_CORE/sdr_ctrl/wb2sdrc.v",
+      "../benchmarks/MEMORY_CORE/sdr_ctrl/sdrc_req_gen.v",
+      "../benchmarks/MEMORY_CORE/sdr_ctrl/sdrc_bank_fsm.v",
+      "../benchmarks/MEMORY_CORE/sdr_ctrl/sdrc_bank_ctl.v",
+      "../benchmarks/MEMORY_CORE/sdr_ctrl/sdrc_xfr_ctl.v",
+      "../benchmarks/MEMORY_CORE/sdr_ctrl/sdrc_bs_convert.v",
+      "../benchmarks/MEMORY_CORE/sdr_ctrl/sdrc_core.v",
+      "../benchmarks/MEMORY_CORE/sdr_ctrl/sdrc_top.v"
+    ],
+    "spec": "../benchmarks/MEMORY_CORE/sdr_ctrl/spec.md"
+  },
+  "versatile_fifo": {
+    "top": "async_fifo_dw_simplex_top",
+    "clock": "a_clk",
+    "reset": "a_rst",
+    "reset_active": "high",
+    "rtl": "../benchmarks/MEMORY_CORE/versatile_fifo/async_fifo_dw_simplex_actel.v",
+    "rtl_files": [
+      "../benchmarks/MEMORY_CORE/versatile_fifo/async_fifo_dw_simplex_actel.v"
+    ],
+    "spec": "../benchmarks/MEMORY_CORE/versatile_fifo/spec.md"
+  },
+  "wishbone_conmax_ip_core": {
+    "top": "wb_conmax_top",
+    "clock": "clk_i",
+    "reset": "rst_i",
+    "reset_active": "high",
+    "rtl": "../benchmarks/SYSTEM_ON_CHIP/wishbone_conmax_ip_core/wb_conmax_top.v",
+    "rtl_files": [
+      "../benchmarks/SYSTEM_ON_CHIP/wishbone_conmax_ip_core/wb_conmax_defines.v",
+      "../benchmarks/SYSTEM_ON_CHIP/wishbone_conmax_ip_core/wb_conmax_pri_enc.v",
+      "../benchmarks/SYSTEM_ON_CHIP/wishbone_conmax_ip_core/wb_conmax_pri_dec.v",
+      "../benchmarks/SYSTEM_ON_CHIP/wishbone_conmax_ip_core/wb_conmax_arb.v",
+      "../benchmarks/SYSTEM_ON_CHIP/wishbone_conmax_ip_core/wb_conmax_msel.v",
+      "../benchmarks/SYSTEM_ON_CHIP/wishbone_conmax_ip_core/wb_conmax_master_if.v",
+      "../benchmarks/SYSTEM_ON_CHIP/wishbone_conmax_ip_core/wb_conmax_slave_if.v",
+      "../benchmarks/SYSTEM_ON_CHIP/wishbone_conmax_ip_core/wb_conmax_rf.v",
+      "../benchmarks/SYSTEM_ON_CHIP/wishbone_conmax_ip_core/wb_conmax_top.v"
+    ],
+    "spec": "../benchmarks/SYSTEM_ON_CHIP/wishbone_conmax_ip_core/spec.md"
+  }
+}

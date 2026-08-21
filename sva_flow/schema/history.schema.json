@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvoSVA Design History",
+  "type": "object",
+  "required": ["design", "best_version", "best_score", "major_rounds"],
+  "properties": {
+    "design": {"type": "string"},
+    "best_version": {"type": "string"},
+    "best_score": {"type": "number"},
+    "end_reason": {"type": ["string", "null"]},
+    "major_rounds": {"type": "array"}
+  }
+}

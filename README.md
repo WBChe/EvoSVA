@@ -7,10 +7,6 @@
 ```text
 EvoSVA/
 ├── AGENTS.md                    # Orchestrator rules, scoring, and end criteria
-├── README_drrtl.md              # Reference style: DR_RTL project README
-├── README_rtlevolve.md          # Reference style: Verilog-Evolve project README
-├── experiment.md                # Recorded EvoSVA v0-v10 result trajectories
-├── experiment_plan.md           # Paper experiment plan and benchmark suite
 ├── benchmarks/                  # RTL designs and spec.md files
 ├── .codex/
 │   ├── config.toml              # Codex project-agent configuration
@@ -50,7 +46,7 @@ For each major round:
 5. Score candidates and promote the highest-scoring promotable minor to the next major version.
 6. Update `.codex/skills/sva-gen/SKILL.md` from all three candidates in the round, including failed and non-promoted anti-patterns.
 
-Stop when `v10` exists, no promotable candidate is found, target thresholds are met for two consecutive major versions, or NICE/JasperGold evaluation is unavailable.
+Stop when `v10` exists, no promotable candidate is found, or NICE/JasperGold evaluation is unavailable.
 
 See `AGENTS.md` for the authoritative orchestration contract.
 
@@ -69,24 +65,13 @@ See `AGENTS.md` for the authoritative orchestration contract.
 Higher is better.
 
 ```text
-score = 0.20 * static_quality
-      + 0.25 * fpv_correctness
+score = 0.10 * syntax_rate
       + 0.20 * checker_coi_norm
-      + 0.20 * checker_proof_norm
-      + 0.10 * formal_coverage_norm
-      + 0.05 * cover_reachability
-      - penalty
+      + 0.35 * checker_proof_norm
+      + 0.35 * formal_coverage_norm
 ```
 
-Promotion requires local static pass, available NICE reports, all generated assertions proven, no `cex` / `ar_cex` / `error`, and either score improvement or an approved report-gap closure.
-
-Default target thresholds:
-
-- assertions proven: `100%`
-- checker COI: `>= 95%`
-- checker proof: `>= 90%`
-- formal coverage: `>= 90%`
-- cover reachability: `>= 85%`
+Promotion requires completed NICE/JasperGold syntax screening, available NICE reports, a successful NICE pipeline exit, and at least one syntax-surviving assertion reported by FPV.
 
 ## Running
 
@@ -213,7 +198,7 @@ sva_flow/history/<design>.history.json
 
 ## Benchmark Suite
 
-`sva_flow/design_all.json` registers the currently configured designs and their RTL/spec paths. The broader paper plan in `experiment_plan.md` targets 20 benchmark designs across arithmetic, communication, crypto, DSP, memory, SoC, and video-controller categories.
+`sva_flow/design_all.json` registers the currently configured designs and their RTL/spec paths.
 
 Current registry examples include:
 

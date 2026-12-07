@@ -1,30 +1,24 @@
-# EvoSVA
+<div align="center">
+
+<h1> EvoSVA: Evolutionary SVA Generation via Skill Learning from Verification Trajectories </h1>
+
+<h5 align="center"> If you find this project useful, please give us a star🌟. </h5>
+
+
+<h5 align="center"> 
+
+<a href='https://arxiv.org/abs/'><img src='https://img.shields.io/badge/Paper-Arxiv-red'></a>
+<a href='https://github.com/WBChe/EvoSVA/tree/main/benchmarks'><img src='https://img.shields.io/badge/Dataset-Github-blue'></a>
+<a href='https://github.com/WBChe/EvoSVA/blob/main/.codex/skills/sva-gen/SKILL.md'><img src='https://img.shields.io/badge/Skill-Link-green'></a>
+
+
+</h5>
+</div>
+
+# Introduction
 
 `EvoSVA` is a tool-grounded, versioned, and skill-evolving framework for generating SystemVerilog Assertions (SVA) from RTL and design requirements. It turns assertion generation into an iterative formal-verification loop: analyze design obligations, generate diverse SVA candidates, evaluate them with local static checks and JasperGold FPV, promote the best valid candidate, and distill report-backed lessons into reusable SVA-generation skills.
 
-## Directory Layout
-
-```text
-EvoSVA/
-├── AGENTS.md                    # Orchestrator rules, scoring, and end criteria
-├── benchmarks/                  # RTL designs and spec.md files
-├── .codex/
-│   ├── config.toml              # Codex project-agent configuration
-│   ├── agents/                  # Requirements, generator, evaluator, report analysis, skill extractor
-│   └── skills/sva-gen/          # Evolving SVA generation skill pack
-└── sva_flow/
-    ├── design_all.json          # Design registry: top, clock, reset, RTL files, spec path
-    ├── rtl/                     # Optional local RTL staging area
-    ├── spec/                    # Optional local spec staging area
-    ├── sva/                     # Generated assertions: <design>.<version>.sva
-    ├── bind/                    # Bind wrappers: <design>.<version>.bind.sv
-    ├── log/                     # iter.json, report.json, skill evidence/update artifacts
-    ├── history/                 # Per-design major-round histories
-    ├── schema/                  # JSON schemas for logs and histories
-    ├── templates/               # JasperGold Tcl templates
-    ├── config/                  # NICE config; do not commit credentials
-    └── scripts/                 # Evaluation, NICE, scoring, promotion, report parsing
-```
 
 ## Workflow
 
@@ -50,30 +44,42 @@ Stop when `v10` exists, no promotable candidate is found, or NICE/JasperGold eva
 
 See `AGENTS.md` for the authoritative orchestration contract.
 
-## Agents
+## 🛠️ Dependencies
 
-| Agent | Role |
-| --- | --- |
-| `.codex/agents/requirements.md` | Extract reusable design facts and atomic RTL/spec obligations. |
-| `.codex/agents/generator.md` | Generate SVA and bind files from the current major version, requirement pool, report gaps, and skill guidance. |
-| `.codex/agents/evaluator.md` | Run evaluation tools only; it does not edit generated SVA or skills. |
-| `.codex/agents/report_analysis.md` | Diagnose JasperGold reports and write structured report feedback. |
-| `.codex/agents/skill_extractor.md` | Distill reusable SVA patterns and anti-patterns into the skill pack after a full major round. |
+Required locally:
 
-## Scoring
+- Python 3
+- Codex project configuration in `.codex/`
 
-Higher is better.
+Required for full FPV:
 
-```text
-score = 0.10 * syntax_rate
-      + 0.20 * checker_coi_norm
-      + 0.35 * checker_proof_norm
-      + 0.35 * formal_coverage_norm
+- Cadence JasperGold on the remote EDA host (NICE SSH access)
+- license environment supporting `module load lic jasper`
+- private `sva_flow/config/nice.json`
+
+## 🚀 Running
+
+### SVA generation experiment
+
+Run from the repository root with `codex` on `PATH` and NICE configured as described in [JasperGold FPV](#-jaspergold-fpv).
+
+```bash
+python3 run_experiment.py versatile_counter
 ```
 
-Promotion requires completed NICE/JasperGold syntax screening, available NICE reports, a successful NICE pipeline exit, and at least one syntax-surviving assertion reported by FPV.
+Replace `versatile_counter` with a design from `sva_flow/design_all.json`. Each invocation starts a fresh Codex session and asks it to follow `AGENTS.md` through `v10`. Add `--dry-run` to preview the prompt. Run logs are saved under `sva_flow/output/experiments/`.
 
-## Running
+### Mutation evaluation
+
+Run from the repository root after generating the promoted SVA, bind files, and history for the cases in `benchmarks_mutant/`. The script uses the OpenSSH host alias `nice` to run JasperGold.
+
+```bash
+python3 run_mutants.py
+```
+
+Per-mutant results and the summary are written to `benchmarks_mutant/nice_results/mutants.csv` and `benchmarks_mutant/nice_results/summary.csv`. Detection results require matching original-design reports archived under `benchmarks_mutant/nice_results/<case>/original/`.
+
+### Running one round manually
 
 Prepare a major round for Codex SVA generation:
 
@@ -109,26 +115,9 @@ cd sva_flow
 python3 scripts/iterate_sva.py <design> --base-major 0 --config config/nice.json --collect-only
 ```
 
-## Local Static Evaluation
+## 🔍 JasperGold FPV
 
-Run local checks for a generated candidate:
-
-```bash
-cd sva_flow
-python3 scripts/evaluate.py <design> <version>
-```
-
-Example:
-
-```bash
-python3 scripts/evaluate.py i2c v0.1
-```
-
-The local evaluator checks syntax heuristics, bindability, signal validity, requirement coverage, non-vacuity hints, and style before spending remote FPV time.
-
-## NICE JasperGold FPV
-
-Create a private NICE config from the example:
+Create a private NICE (our remote server) config from the example:
 
 ```bash
 cd sva_flow
@@ -169,7 +158,7 @@ Use `--dry-run` to create the local NICE stage without connecting:
 python3 scripts/run_nice.py <design> <version> --config config/nice.example.json --dry-run
 ```
 
-## Outputs
+## 📦 Outputs
 
 Per candidate:
 
@@ -196,26 +185,7 @@ sva_flow/history/<design>.history.json
 
 `history.json` records every minor attempt, score, FPV status, promoted candidate, best metrics, and end reason.
 
-## Benchmark Suite
-
-`sva_flow/design_all.json` registers the currently configured designs and their RTL/spec paths.
-
-Current registry examples include:
-
-```text
-sha3
-ecg
-i2c
-pairing
-gaussian_noise_generator
-fpga-based_median_filter
-versatile_counter
-viterbi_tx_rx
-apb_to_i2c
-quad_spi_flash_controller
-```
-
-## Skill Evolution
+## 🌱 Skill Evolution
 
 EvoSVA treats skill updates as round-level changes. After all three candidates in a major round are evaluated, the skill extractor compares the promoted candidate against failed and non-promoted candidates, then updates `.codex/skills/sva-gen/SKILL.md` with reusable guidance only.
 
@@ -227,17 +197,7 @@ Skill updates should capture:
 
 They should not store case-by-case notes for one design.
 
-## Dependencies
-
-Required locally:
-
-- Python 3
-- Codex project configuration in `.codex/`
-- Access to the repository RTL/spec files
-
-Required for full FPV:
-
-- NICE SSH access
-- Cadence JasperGold on the remote EDA host
-- license environment supporting `module load lic jasper`
-- private `sva_flow/config/nice.json`
+## 🙏 Acknowledgment
+Our work is primarily based on the following work. We are sincerely grateful for their work.
+- [AssertLLM](https://github.com/hkust-zhiyao/AssertLLM) — Design specifications and reference RTL for assertion generation.
+- [AssertLLM2](https://github.com/hkust-zhiyao/AssertLLM2) — Structured specifications, reference RTL, and mutated designs for evaluating generated assertions.

@@ -7,15 +7,15 @@
 
 <h5 align="center"> 
 
-<a href='https://arxiv.org/abs/'><img src='https://img.shields.io/badge/Paper-Arxiv-red'></a>
+<a href='https://arxiv.org/abs/2612.10971'><img src='https://img.shields.io/badge/Paper-Arxiv-red'></a>
 <a href='https://github.com/WBChe/EvoSVA/tree/main/benchmarks'><img src='https://img.shields.io/badge/Dataset-Github-blue'></a>
-<a href='https://github.com/WBChe/EvoSVA/blob/main/.codex/skills/sva-gen/SKILL.md'><img src='https://img.shields.io/badge/Skill-Link-green'></a>
+<a href='https://github.com/WBChe/EvoSVA/blob/main/.codex/skills/sva-gen/SKILL.md'><img src='https://img.shields.io/badge/Skill-SKILL.md-8B5CF6'></a>
 
 
 </h5>
 </div>
 
-# Introduction
+## Description
 
 `EvoSVA` is a tool-grounded, versioned, and skill-evolving framework for generating SystemVerilog Assertions (SVA) from RTL and design requirements. It turns assertion generation into an iterative formal-verification loop: analyze design obligations, generate diverse SVA candidates, evaluate them with local static checks and JasperGold FPV, promote the best valid candidate, and distill report-backed lessons into reusable SVA-generation skills.
 
@@ -196,6 +196,17 @@ Skill updates should capture:
 - report-backed guardrails that can transfer to future designs
 
 They should not store case-by-case notes for one design.
+
+## 🔗 Citation
+If you find this repository is useful, please star🌟 this repo and cite🖇️ our paper.
+```bibtex
+@article{che2026evosva,
+  title={EvoSVA: Evolutionary SVA Generation via Skill Learning from Verification Trajectories},
+  author={Che, Wenbin and Zhang, Hongce},
+  journal={arXiv preprint arXiv:2612.10971},
+  year={2026}
+}
+```
 
 ## 🙏 Acknowledgment
 Our work is primarily based on the following work. We are sincerely grateful for their work.
